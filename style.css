@@ -1,0 +1,103 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+
+h1 {
+    color: #A00000;
+}
+
+/* Kalender-Layout (Gitter) */
+.advent-calendar {
+    display: grid;
+    /* 6 Spalten für eine schöne Gitteransicht */
+    grid-template-columns: repeat(6, 1fr); 
+    gap: 10px;
+    max-width: 900px;
+    margin: 20px auto;
+}
+
+/* Stil der einzelnen Türchen */
+.door {
+    background-color: #A00000; /* Weihnachts-Rot */
+    color: white;
+    aspect-ratio: 1 / 1; /* Türchen sind immer quadratisch */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2em;
+    font-weight: bold;
+    cursor: pointer;
+    border: 5px solid gold;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+/* Stil für gesperrte Türchen (noch nicht offen) */
+.door.locked {
+    background-color: #333333; /* Dunkelgrau */
+    cursor: not-allowed;
+    opacity: 0.7;
+    border-color: #777;
+    /* Kleiner Schatten, um zu zeigen, dass sie "zu" sind */
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5); 
+}
+
+/* Hover-Effekt für TÜRCHEN, die geöffnet werden können (NICHT .locked) */
+.door:not(.locked):hover {
+    background-color: #C00000;
+    transform: scale(1.05);
+}
+
+/* ------------------- Modal (Pop-up) Styling ------------------- */
+
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 10; /* Über allem anderen */
+    left: 0; 
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.7); /* Transparenter schwarzer Hintergrund */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 10% auto; /* Zentriert es vertikal und horizontal */
+    padding: 30px;
+    border: 5px solid gold;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 15px;
+    position: relative;
+    animation-name: animatetop;
+    animation-duration: 0.4s
+}
+
+/* Animation für das Pop-up */
+@keyframes animatetop {
+    from {top: -300px; opacity: 0}
+    to {top: 0; opacity: 1}
+}
+
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#modal-body h2 {
+    color: #A00000;
+}
